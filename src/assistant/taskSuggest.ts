@@ -30,11 +30,11 @@ export function suggestComment({ task, role, history, withdrawalType }: Context)
 
   if (role === 'manager') {
     const type = withdrawalType ? ` (${withdrawalType})` : ''
-    return `Case reviewed: the applicant ${facts}. ${medical ? 'Special consideration checked, not a blocker. ' : ''}Recommend ${action}${type}.`
+    return `Case reviewed: the applicant ${facts}. ${medical ? 'Special consideration: not a blocker. ' : ''}Recommend ${action}${type}.`
   }
 
   if (role === 'lead') {
-    return `${wasReturned ? 'The requested fixes are done. ' : ''}I support the Officer's recommendation: the applicant ${facts}. ${medical ? 'Special consideration checked, not a blocker. ' : ''}Recommend sending to the Manager for ${action}.`
+    return `${wasReturned ? 'Fixes done. ' : ''}I support the Officer: the applicant ${facts}. ${medical ? 'Special consideration: not a blocker. ' : ''}Recommend the Manager approves ${action}.`
   }
 
   // Officer
