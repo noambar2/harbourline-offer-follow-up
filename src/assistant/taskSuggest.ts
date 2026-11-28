@@ -1,5 +1,6 @@
-// "Smart suggestion" for the comment box on an Offer Follow-up task: writes a recommendation from
-// the task's own data (appointments, dialer calls, indications) and the last step in its history.
+// "Smart suggestion" for the comment box on an Offer Follow-up task: drafts a recommendation (always
+// worded as a recommendation, never as a decision) from the task's own data (appointments, dialer
+// calls, indications) and the last step in its history.
 // Like the rest of the assistant it runs on the mockup's data — no model or backend.
 import type { FollowUpTask } from '@/data/followUp'
 import { printoutTables, type ProcessEntry } from '@/data/tasks'
@@ -29,11 +30,11 @@ export function suggestComment({ task, role, history, withdrawalType }: Context)
 
   if (role === 'manager') {
     const type = withdrawalType ? ` (${withdrawalType})` : ''
-    return `Case reviewed: the applicant ${facts}. ${medical ? 'Special consideration checked, not a blocker. ' : ''}Decision: ${withdrawal ? `offer withdrawn${type}` : 'lapse notice issued'}.`
+    return `Case reviewed: the applicant ${facts}. ${medical ? 'Special consideration checked, not a blocker. ' : ''}Recommend ${action}${type}.`
   }
 
   if (role === 'lead') {
-    return `${wasReturned ? 'The requested fixes are done. ' : ''}I support the Officer: the applicant ${facts}. ${medical ? 'Special consideration checked, not a blocker. ' : ''}Send to the Manager for ${action}.`
+    return `${wasReturned ? 'The requested fixes are done. ' : ''}I support the Officer's recommendation: the applicant ${facts}. ${medical ? 'Special consideration checked, not a blocker. ' : ''}Recommend sending to the Manager for ${action}.`
   }
 
   // Officer

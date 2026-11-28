@@ -1,16 +1,5 @@
 <script setup lang="ts">
-import { ref } from 'vue'
-import AppIcon from './AppIcon.vue'
-import { role, roleLabels, type Role } from '@/stores/role'
-
-const roles = Object.keys(roleLabels) as Role[]
-
-// The search is part of the shared top bar; this mockup has no applicant records to open from it.
-const navQuery = ref('')
-
-function onSearch() {
-  navQuery.value = ''
-}
+import MockupSettings from './MockupSettings.vue'
 </script>
 
 <template>
@@ -25,16 +14,7 @@ function onSearch() {
     </RouterLink>
     <span class="product">Offer follow-up</span>
     <div class="actions">
-      <div class="role-switch" title="This mockup has no login — pick a role to see the screens as that role">
-        <span>View as:</span>
-        <button v-for="r in roles" :key="r" :class="{ active: role === r }" @click="role = r">
-          {{ roleLabels[r] }}
-        </button>
-      </div>
-      <form class="search nav-search" @submit.prevent="onSearch">
-        <AppIcon name="search" :size="18" />
-        <input v-model="navQuery" type="text" placeholder="Search by ID or name" />
-      </form>
+      <MockupSettings />
     </div>
   </header>
 </template>
@@ -79,36 +59,5 @@ function onSearch() {
   display: flex;
   align-items: center;
   gap: 10px;
-}
-.role-switch {
-  display: flex;
-  align-items: center;
-  gap: 2px;
-  height: 32px;
-  padding: 0 4px 0 10px;
-  border: 1px dashed #b9c6ea;
-  border-radius: 16px;
-  font-size: 12px;
-  color: var(--c-muted);
-}
-.role-switch span {
-  margin-inline-end: 4px;
-  white-space: nowrap;
-}
-.role-switch button {
-  height: 24px;
-  white-space: nowrap;
-  padding: 0 10px;
-  border-radius: 12px;
-  font-size: 12px;
-  font-weight: 500;
-  color: var(--c-muted-2);
-}
-.role-switch button.active {
-  background: var(--c-primary);
-  color: #fff;
-}
-.nav-search {
-  width: 240px;
 }
 </style>
