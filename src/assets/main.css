@@ -194,6 +194,7 @@ select {
     zoom: 1;
   }
   .navbar,
+  .fs-bar,
   .no-print {
     display: none !important;
   }
@@ -221,4 +222,53 @@ select {
 }
 ::-webkit-scrollbar-thumb:hover {
   background-color: #a9b5cb;
+}
+
+/* v-float-scroll (src/floatScroll.ts): floating scrollbars over a scrolling table — no native ones. */
+.fs-host {
+  scrollbar-width: none;
+}
+.fs-host::-webkit-scrollbar {
+  display: none;
+}
+.fs-bar {
+  position: absolute;
+  z-index: 6;
+  display: flex;
+}
+.fs-v {
+  width: 10px;
+  justify-content: center;
+}
+.fs-h {
+  height: 10px;
+  align-items: flex-start;
+}
+.fs-thumb {
+  border-radius: 6px;
+  background: rgba(0, 0, 0, 0.28);
+  transition:
+    width 0.12s,
+    height 0.12s,
+    background 0.12s;
+}
+.fs-v .fs-thumb {
+  width: 6px;
+}
+.fs-h .fs-thumb {
+  height: 6px;
+  margin-top: 2px;
+}
+.fs-bar:hover .fs-thumb,
+.fs-bar.on .fs-thumb {
+  background: rgba(0, 0, 0, 0.45);
+}
+.fs-v:hover .fs-thumb,
+.fs-v.on .fs-thumb {
+  width: 9px;
+}
+.fs-h:hover .fs-thumb,
+.fs-h.on .fs-thumb {
+  height: 9px;
+  margin-top: 0;
 }

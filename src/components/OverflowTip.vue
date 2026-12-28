@@ -3,10 +3,11 @@
 // (only when it really is truncated), and hovering an icon-only button shows its name (its
 // aria-label or title; the native title tooltip is suppressed so it doesn't show twice). An element
 // can supply its own tooltip text with data-tip, or opt out with data-no-tip.
-import { onBeforeUnmount, onMounted, ref } from 'vue'
+import { nextTick, onBeforeUnmount, onMounted, ref } from 'vue'
 
 const text = ref('')
 const pos = ref({ x: 0, y: 0, below: true })
+const tip = ref<HTMLElement | null>(null)
 let current: HTMLElement | null = null
 
 // An icon-only button (no visible text) with a name.
@@ -44,6 +45,14 @@ function show(el: HTMLElement, label?: string) {
   pos.value = { x: (r.left + r.width / 2) / z, y: (below ? r.bottom + 8 : r.top - 8) / z, below }
   text.value = full
   current = el
+  // Kept inside the window: a tip by the screen's edge (centred on its element) would be cut.
+  nextTick(() => {
+    const w = tip.value?.offsetWidth
+    if (!w) return
+    const vw = window.innerWidth / z
+    const half = w / 2 + 8
+    pos.value = { ...pos.value, x: Math.min(Math.max(pos.value.x, half), vw - half) }
+  })
 }
 
 // Anything with data-hover-tip (a chart segment, a meter) always shows that text on hover.
@@ -83,6 +92,7 @@ onBeforeUnmount(() => {
 <template>
   <div
     v-if="text"
+    ref="tip"
     class="overflow-tip"
     :class="{ above: !pos.below }"
     :style="{ left: `${pos.x}px`, top: `${pos.y}px` }"

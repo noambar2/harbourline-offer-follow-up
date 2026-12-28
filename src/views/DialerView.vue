@@ -457,7 +457,7 @@ watch(role, () => (selected.value = new Set()))
         </div>
       </div>
 
-      <div class="table-box">
+      <div v-float-scroll class="table-box">
         <table class="table dialer-table">
           <thead>
             <tr>
